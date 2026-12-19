@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 28 28" fill="none" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round">
+  <title>Yersen</title>
+  <style>.y-tile{fill:#005555}.y-mark{stroke:#fff}.y-brow{stroke:#ff7a55}@media (prefers-color-scheme:dark){.y-tile{fill:#fff6e9}.y-mark{stroke:#005555}.y-brow{stroke:#f0492e}}</style>
+  <rect class="y-tile" width="28" height="28" rx="7"/>
+  <path class="y-mark" d="M4.79 14.55H12.01A3.61 3.61 0 1 0 10.72 17.31M15.77 14.55H22.99A3.61 3.61 0 1 0 21.7 17.31M10.57 23.35H14.47Q17.5 23.35 18.51 21.4"/>
+  <path class="y-brow" d="M5.51 8.05H11.29M16.35 7.47Q19.52 3.72 22.7 5.16"/>
+</svg>

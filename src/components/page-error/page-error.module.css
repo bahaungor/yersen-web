@@ -1,0 +1,6 @@
+.box {
+  display: grid;
+  justify-items: start;
+  gap: 0.5rem;
+  margin: 2rem 1rem;
+}

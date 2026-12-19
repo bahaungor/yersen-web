@@ -1,0 +1,53 @@
+/* Greenide design system: the SAME file in greenide.com and every app (copy it as-is).
+   Fonts come from @fontsource-variable/jost (imported in the layout / main.tsx).
+   light-dark(light value, dark value): one line per color. <html class="dark"> switches theme */
+
+:root {
+  color-scheme: light;
+
+  /* Colors: 95% neutral. --brand only on things you can click (links, focus, main button) */
+  --bg: light-dark(#ffffff, #0f1412);
+  --surface: light-dark(#f4f6f5, #171e1b);   /* header bar, footer, quiet panels */
+  --line: light-dark(#dde3df, #2a3530);      /* thin dividers only */
+  --text: light-dark(#17201b, #e8eeea);
+  --muted: light-dark(#5a6660, #9aa8a1);     /* secondary text */
+  --brand: light-dark(#005555, #4cc2a2);     /* deep blue-green */
+  --on-brand: light-dark(#ffffff, #0f1412);  /* text/icons placed ON --brand */
+  --success: light-dark(#17663a, #8fe0ab);   /* status text: passed, saved */
+  --danger: light-dark(#b42318, #f3a7a2);    /* status text: failed, errors */
+
+  /* Type: one family (Jost, a Futura revival), one scale */
+  --font: 'Jost Variable', sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --step--1: 0.875rem;
+  --step-0: 1.0625rem;
+  --step-1: 1.25rem;
+  --step-2: 1.625rem;
+  --step-3: 2.25rem;
+  --step-4: clamp(2.5rem, 6vw, 3.75rem);
+
+  /* Shape and layout */
+  --radius: 8px;
+  --header-h: 3.75rem;
+  --page: 68rem;     /* widest content */
+  --measure: 40rem;  /* comfortable reading width */
+  --gutter: 1.5rem;
+}
+
+:root.dark {
+  color-scheme: dark;
+}
+
+body {
+  font-family: var(--font);
+  font-size: var(--step-0);
+  line-height: 1.65;
+  color: var(--text);
+  background-color: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 { line-height: 1.15; font-weight: 600; letter-spacing: -0.015em; text-wrap: balance; }
+a { color: var(--brand); text-underline-offset: 0.2em; }
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; border-radius: 4px; }
+

@@ -1,0 +1,57 @@
+# Push to main → build, source maps to GlitchTip, upload to R2.
+name: Deploy
+on:
+  pull_request:
+  workflow_dispatch: # Allow workflow to be manually triggered
+  push:
+    branches: [main]
+    paths-ignore: ['**.md'] # docs-only changes don't deploy
+
+# WARNING: Never use "pull_request_target" here. It gives PRs from strangers your secrets. 
+permissions:
+  contents: read
+
+jobs:
+  check: # PRs: prove it builds. No secrets, no deploy
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      # Each job runs on a fresh machine, so both start with the same 3 steps.
+      # Written once here (&name) and reused in deploy (*name)
+      # Actions pinned to a commit hash (tags can be moved by attackers).
+      - &checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - &setup-node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26 # newest LTS
+          cache: npm
+      - &install
+        run: npm ci --ignore-scripts # dependency install scripts can't run (or read anything)
+      - run: npm run build
+
+  deploy: # main and manual runs from main
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: production
+    concurrency: deploy # never two deploys at once: later one waits (PR checks never join this queue)
+    steps:
+      - *checkout
+      - *setup-node
+      - *install
+      # Signed Ubuntu package — no remote script piped into sudo bash
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends rclone
+      - run: npm run deploy # scripts/deploy.mjs: build → inject → upload maps → delete maps → rclone
+        env: # Secrets live ONLY in this step — npm ci and other steps never see them
+          # sentry-cli reads this
+          SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
+          VITE_TURNSTILE_SITE_KEY: ${{ secrets.TURNSTILE_SITE_KEY }}
+          # rclone reads its "r2:" remote from these, so no rclone config file is needed
+          RCLONE_CONFIG_R2_TYPE: s3
+          RCLONE_CONFIG_R2_PROVIDER: Cloudflare
+          RCLONE_CONFIG_R2_ENDPOINT: https://${{ secrets.R2_ACCOUNT_ID }}.r2.cloudflarestorage.com
+          RCLONE_CONFIG_R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          RCLONE_CONFIG_R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          RCLONE_CONFIG_R2_NO_CHECK_BUCKET: 'true' # Key may only write to this bucket, not list buckets

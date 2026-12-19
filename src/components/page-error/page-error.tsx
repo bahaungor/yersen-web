@@ -1,0 +1,44 @@
+import { useEffect } from 'react';
+import { useRouter, type ErrorComponentProps } from '@tanstack/react-router';
+import { HttpError, isUserError } from '@/lib/http';
+import { sessionId } from '@/lib/session';
+import styles from './page-error.module.css';
+
+// what the page can explain to the user.
+// Expected failures: NOT reported, the backend already logs them
+const explain = (error: unknown) => {
+  if (!(error instanceof HttpError)) return null;
+  // server wrote the message for users (it has a code)
+  if (isUserError(error)) return error.message;
+  if (error.status === 0) return "Can't reach the server.";
+  return null; // 5xx or 4xx without code (e.g endpoint not deployed): bug
+};
+
+// Default error screen of every page/layout (router.tsx: defaultErrorComponent).
+// Shows INSIDE layout so header and sidebar keep working
+export function PageError({ error }: ErrorComponentProps) {
+  const router = useRouter(); // Hook That Gives You Access To Router Instance
+  const message = explain(error);
+  useEffect(() => {
+    // not explainable = a bug → your error tracker
+    if (message === null) reportError(error); 
+  }, [error, message]);
+
+  // what to quote to support: server's request ID or browser's session ID
+  const reference = (error instanceof HttpError && error.requestId) || sessionId;
+
+  return (
+    <div role='alert' className={styles.box}>
+      <p>
+        {message ?? `Something went wrong on this page. Reference: ${reference}`}
+      </p>
+      {/* invalidate() re-runs the page's loader again and redraws it */}
+      {/* the server's own "no" (has a code) won't change on retry. */}
+      {!isUserError(error) && (
+        <button type='button' onClick={() => router.invalidate()}>
+          Try again
+        </button>
+      )}
+    </div>
+  );
+}

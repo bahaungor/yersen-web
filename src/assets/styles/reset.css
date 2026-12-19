@@ -1,0 +1,57 @@
+/* RESET */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    line-height: 1.5;
+}
+
+img, video, canvas {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+p, h1, h2, h3, h4, h5, h6 {
+    overflow-wrap: break-word;
+}
+
+
+/* FORMS */
+input, textarea, select, button {
+    font: inherit;
+    color: inherit;
+    border: none;
+    background: transparent;
+}
+
+button, select {
+    cursor: pointer;
+}
+
+:disabled {
+    cursor: not-allowed;
+}
+
+input[type="checkbox"], input[type="radio"] {
+    vertical-align: middle;
+}
+
+textarea {
+    resize: vertical;
+}
+
+input[type="number"] {
+    appearance: textfield; /* hide number arrows */
+}
+
+input::-webkit-outer-spin-button, 
+input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
