@@ -4,22 +4,18 @@ import ThemeSwitch from '../darkTheme/switch';
 import BrandMark from '../brand-mark/brand-mark';
 import styles from './header.module.css';
 
-const PRODUCT = 'YERSEN'; // this app's name, shown after the Greenide wordmark
+const PRODUCT = 'YERSEN'; // this app's name, shown next to its logo
 
-// Family header: same bar as greenide.com, plus this app's name (Greenide | Aspire).
-// The wordmark leads to greenide.com; the product name leads to this app's home.
+// Family header: logo + product name, one link to this app's home.
+// Greenide itself is linked from the footer.
 // menu: optional button at the start (the sidebar layout passes <Menubtn />)
 export default function Header({ menu }: { menu?: ReactNode }) {
   return (
     <header className={styles.bar}>
       {menu}
-      <a href='https://greenide.com' className={styles.brand} aria-label='Greenide home'>
+      <Link to='/' className={styles.brand}>
         <BrandMark size={48} />
-        <span>Greenide</span>
-      </a>
-      <span className={styles.divider} aria-hidden='true' />
-      <Link to='/' className={styles.product}>
-        {PRODUCT}
+        <span>{PRODUCT}</span>
       </Link>
       <div className={styles.end}>
         <ThemeSwitch />

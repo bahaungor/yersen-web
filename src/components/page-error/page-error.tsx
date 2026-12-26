@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { useRouter, type ErrorComponentProps } from '@tanstack/react-router';
+import { Link, useRouter, type ErrorComponentProps } from '@tanstack/react-router';
 import { HttpError, isUserError } from '@/lib/http';
 import { sessionId } from '@/lib/session';
 import styles from './page-error.module.css';
@@ -10,7 +10,7 @@ const explain = (error: unknown) => {
   if (!(error instanceof HttpError)) return null;
   // server wrote the message for users (it has a code)
   if (isUserError(error)) return error.message;
-  if (error.status === 0) return "Can't reach the server.";
+  if (error.status === 0) return 'Sunucuya ulaşılamıyor. İnternet bağlantınızı kontrol edin.';
   return null; // 5xx or 4xx without code (e.g endpoint not deployed): bug
 };
 
@@ -30,15 +30,17 @@ export function PageError({ error }: ErrorComponentProps) {
   return (
     <div role='alert' className={styles.box}>
       <p>
-        {message ?? `Something went wrong on this page. Reference: ${reference}`}
+        {message ?? `Bu sayfada bir sorun oluştu. Destek için referans: ${reference}`}
       </p>
       {/* invalidate() re-runs the page's loader again and redraws it */}
       {/* the server's own "no" (has a code) won't change on retry. */}
       {!isUserError(error) && (
         <button type='button' onClick={() => router.invalidate()}>
-          Try again
+          Tekrar dene
         </button>
       )}
+      {/* always a way out, e.g. "Ürün bulunamadı" (a product removed from the shop) */}
+      <Link to='/'>Ana sayfaya dön</Link>
     </div>
   );
 }

@@ -9,6 +9,10 @@
   color: var(--muted);
   font-size: var(--step--1);
 }
+.footer p {
+  flex-basis: 100%; /* a line of its own */
+  margin: 0;
+}
 .footer nav {
   display: flex;
   gap: 1.5rem;

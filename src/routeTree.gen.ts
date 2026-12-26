@@ -10,22 +10,13 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as PlainRouteRouteImport } from './routes/_plain/route'
-import { Route as SidebarRouteRouteImport } from './routes/_sidebar/route'
 import { Route as PlainIndexRouteImport } from './routes/_plain/index'
-import { Route as PlainAboutIndexRouteImport } from './routes/_plain/about/index'
-import { Route as PlainCrashTestIndexRouteImport } from './routes/_plain/crash-test/index'
-import { Route as PlainDemoIndexRouteImport } from './routes/_plain/demo/index'
-import { Route as PlainLoginIndexRouteImport } from './routes/_plain/login/index'
-import { Route as SidebarSettingsIndexRouteImport } from './routes/_sidebar/settings/index'
-import { Route as SidebarVehiclesIndexRouteImport } from './routes/_sidebar/vehicles/index'
-import { Route as SidebarVehicleBodyNoIndexRouteImport } from './routes/_sidebar/vehicle/$bodyNo/index'
+import { Route as PlainKacinIndexRouteImport } from './routes/_plain/kacin/index'
+import { Route as PlainUrunlerIndexRouteImport } from './routes/_plain/urunler/index'
+import { Route as PlainUrunlerIdIndexRouteImport } from './routes/_plain/urunler/$id/index'
 
 const PlainRouteRoute = PlainRouteRouteImport.update({
   id: '/_plain',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SidebarRouteRoute = SidebarRouteRouteImport.update({
-  id: '/_sidebar',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PlainIndexRoute = PlainIndexRouteImport.update({
@@ -33,114 +24,58 @@ const PlainIndexRoute = PlainIndexRouteImport.update({
   path: '/',
   getParentRoute: () => PlainRouteRoute,
 } as any)
-const PlainAboutIndexRoute = PlainAboutIndexRouteImport.update({
-  id: '/about/',
-  path: '/about/',
+const PlainKacinIndexRoute = PlainKacinIndexRouteImport.update({
+  id: '/kacin/',
+  path: '/kacin/',
   getParentRoute: () => PlainRouteRoute,
 } as any)
-const PlainCrashTestIndexRoute = PlainCrashTestIndexRouteImport.update({
-  id: '/crash-test/',
-  path: '/crash-test/',
+const PlainUrunlerIndexRoute = PlainUrunlerIndexRouteImport.update({
+  id: '/urunler/',
+  path: '/urunler/',
   getParentRoute: () => PlainRouteRoute,
 } as any)
-const PlainDemoIndexRoute = PlainDemoIndexRouteImport.update({
-  id: '/demo/',
-  path: '/demo/',
+const PlainUrunlerIdIndexRoute = PlainUrunlerIdIndexRouteImport.update({
+  id: '/urunler/$id/',
+  path: '/urunler/$id/',
   getParentRoute: () => PlainRouteRoute,
 } as any)
-const PlainLoginIndexRoute = PlainLoginIndexRouteImport.update({
-  id: '/login/',
-  path: '/login/',
-  getParentRoute: () => PlainRouteRoute,
-} as any)
-const SidebarSettingsIndexRoute = SidebarSettingsIndexRouteImport.update({
-  id: '/settings/',
-  path: '/settings/',
-  getParentRoute: () => SidebarRouteRoute,
-} as any)
-const SidebarVehiclesIndexRoute = SidebarVehiclesIndexRouteImport.update({
-  id: '/vehicles/',
-  path: '/vehicles/',
-  getParentRoute: () => SidebarRouteRoute,
-} as any)
-const SidebarVehicleBodyNoIndexRoute =
-  SidebarVehicleBodyNoIndexRouteImport.update({
-    id: '/vehicle/$bodyNo/',
-    path: '/vehicle/$bodyNo/',
-    getParentRoute: () => SidebarRouteRoute,
-  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof PlainIndexRoute
-  '/about/': typeof PlainAboutIndexRoute
-  '/crash-test/': typeof PlainCrashTestIndexRoute
-  '/demo/': typeof PlainDemoIndexRoute
-  '/login/': typeof PlainLoginIndexRoute
-  '/settings/': typeof SidebarSettingsIndexRoute
-  '/vehicles/': typeof SidebarVehiclesIndexRoute
-  '/vehicle/$bodyNo/': typeof SidebarVehicleBodyNoIndexRoute
+  '/kacin/': typeof PlainKacinIndexRoute
+  '/urunler/': typeof PlainUrunlerIndexRoute
+  '/urunler/$id/': typeof PlainUrunlerIdIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof PlainIndexRoute
-  '/about': typeof PlainAboutIndexRoute
-  '/crash-test': typeof PlainCrashTestIndexRoute
-  '/demo': typeof PlainDemoIndexRoute
-  '/login': typeof PlainLoginIndexRoute
-  '/settings': typeof SidebarSettingsIndexRoute
-  '/vehicles': typeof SidebarVehiclesIndexRoute
-  '/vehicle/$bodyNo': typeof SidebarVehicleBodyNoIndexRoute
+  '/kacin': typeof PlainKacinIndexRoute
+  '/urunler': typeof PlainUrunlerIndexRoute
+  '/urunler/$id': typeof PlainUrunlerIdIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_plain': typeof PlainRouteRouteWithChildren
-  '/_sidebar': typeof SidebarRouteRouteWithChildren
   '/_plain/': typeof PlainIndexRoute
-  '/_plain/about/': typeof PlainAboutIndexRoute
-  '/_plain/crash-test/': typeof PlainCrashTestIndexRoute
-  '/_plain/demo/': typeof PlainDemoIndexRoute
-  '/_plain/login/': typeof PlainLoginIndexRoute
-  '/_sidebar/settings/': typeof SidebarSettingsIndexRoute
-  '/_sidebar/vehicles/': typeof SidebarVehiclesIndexRoute
-  '/_sidebar/vehicle/$bodyNo/': typeof SidebarVehicleBodyNoIndexRoute
+  '/_plain/kacin/': typeof PlainKacinIndexRoute
+  '/_plain/urunler/': typeof PlainUrunlerIndexRoute
+  '/_plain/urunler/$id/': typeof PlainUrunlerIdIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths:
-    | '/'
-    | '/about/'
-    | '/crash-test/'
-    | '/demo/'
-    | '/login/'
-    | '/settings/'
-    | '/vehicles/'
-    | '/vehicle/$bodyNo/'
+  fullPaths: '/' | '/kacin/' | '/urunler/' | '/urunler/$id/'
   fileRoutesByTo: FileRoutesByTo
-  to:
-    | '/'
-    | '/about'
-    | '/crash-test'
-    | '/demo'
-    | '/login'
-    | '/settings'
-    | '/vehicles'
-    | '/vehicle/$bodyNo'
+  to: '/' | '/kacin' | '/urunler' | '/urunler/$id'
   id:
     | '__root__'
     | '/_plain'
-    | '/_sidebar'
     | '/_plain/'
-    | '/_plain/about/'
-    | '/_plain/crash-test/'
-    | '/_plain/demo/'
-    | '/_plain/login/'
-    | '/_sidebar/settings/'
-    | '/_sidebar/vehicles/'
-    | '/_sidebar/vehicle/$bodyNo/'
+    | '/_plain/kacin/'
+    | '/_plain/urunler/'
+    | '/_plain/urunler/$id/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   PlainRouteRoute: typeof PlainRouteRouteWithChildren
-  SidebarRouteRoute: typeof SidebarRouteRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
@@ -152,13 +87,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PlainRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_sidebar': {
-      id: '/_sidebar'
-      path: ''
-      fullPath: '/'
-      preLoaderRoute: typeof SidebarRouteRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/_plain/': {
       id: '/_plain/'
       path: '/'
@@ -166,97 +94,50 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PlainIndexRouteImport
       parentRoute: typeof PlainRouteRoute
     }
-    '/_plain/about/': {
-      id: '/_plain/about/'
-      path: '/about'
-      fullPath: '/about/'
-      preLoaderRoute: typeof PlainAboutIndexRouteImport
+    '/_plain/kacin/': {
+      id: '/_plain/kacin/'
+      path: '/kacin'
+      fullPath: '/kacin/'
+      preLoaderRoute: typeof PlainKacinIndexRouteImport
       parentRoute: typeof PlainRouteRoute
     }
-    '/_plain/crash-test/': {
-      id: '/_plain/crash-test/'
-      path: '/crash-test'
-      fullPath: '/crash-test/'
-      preLoaderRoute: typeof PlainCrashTestIndexRouteImport
+    '/_plain/urunler/': {
+      id: '/_plain/urunler/'
+      path: '/urunler'
+      fullPath: '/urunler/'
+      preLoaderRoute: typeof PlainUrunlerIndexRouteImport
       parentRoute: typeof PlainRouteRoute
     }
-    '/_plain/demo/': {
-      id: '/_plain/demo/'
-      path: '/demo'
-      fullPath: '/demo/'
-      preLoaderRoute: typeof PlainDemoIndexRouteImport
+    '/_plain/urunler/$id/': {
+      id: '/_plain/urunler/$id/'
+      path: '/urunler/$id'
+      fullPath: '/urunler/$id/'
+      preLoaderRoute: typeof PlainUrunlerIdIndexRouteImport
       parentRoute: typeof PlainRouteRoute
-    }
-    '/_plain/login/': {
-      id: '/_plain/login/'
-      path: '/login'
-      fullPath: '/login/'
-      preLoaderRoute: typeof PlainLoginIndexRouteImport
-      parentRoute: typeof PlainRouteRoute
-    }
-    '/_sidebar/settings/': {
-      id: '/_sidebar/settings/'
-      path: '/settings'
-      fullPath: '/settings/'
-      preLoaderRoute: typeof SidebarSettingsIndexRouteImport
-      parentRoute: typeof SidebarRouteRoute
-    }
-    '/_sidebar/vehicles/': {
-      id: '/_sidebar/vehicles/'
-      path: '/vehicles'
-      fullPath: '/vehicles/'
-      preLoaderRoute: typeof SidebarVehiclesIndexRouteImport
-      parentRoute: typeof SidebarRouteRoute
-    }
-    '/_sidebar/vehicle/$bodyNo/': {
-      id: '/_sidebar/vehicle/$bodyNo/'
-      path: '/vehicle/$bodyNo'
-      fullPath: '/vehicle/$bodyNo/'
-      preLoaderRoute: typeof SidebarVehicleBodyNoIndexRouteImport
-      parentRoute: typeof SidebarRouteRoute
     }
   }
 }
 
 interface PlainRouteRouteChildren {
   PlainIndexRoute: typeof PlainIndexRoute
-  PlainAboutIndexRoute: typeof PlainAboutIndexRoute
-  PlainCrashTestIndexRoute: typeof PlainCrashTestIndexRoute
-  PlainDemoIndexRoute: typeof PlainDemoIndexRoute
-  PlainLoginIndexRoute: typeof PlainLoginIndexRoute
+  PlainKacinIndexRoute: typeof PlainKacinIndexRoute
+  PlainUrunlerIndexRoute: typeof PlainUrunlerIndexRoute
+  PlainUrunlerIdIndexRoute: typeof PlainUrunlerIdIndexRoute
 }
 
 const PlainRouteRouteChildren: PlainRouteRouteChildren = {
   PlainIndexRoute: PlainIndexRoute,
-  PlainAboutIndexRoute: PlainAboutIndexRoute,
-  PlainCrashTestIndexRoute: PlainCrashTestIndexRoute,
-  PlainDemoIndexRoute: PlainDemoIndexRoute,
-  PlainLoginIndexRoute: PlainLoginIndexRoute,
+  PlainKacinIndexRoute: PlainKacinIndexRoute,
+  PlainUrunlerIndexRoute: PlainUrunlerIndexRoute,
+  PlainUrunlerIdIndexRoute: PlainUrunlerIdIndexRoute,
 }
 
 const PlainRouteRouteWithChildren = PlainRouteRoute._addFileChildren(
   PlainRouteRouteChildren,
 )
 
-interface SidebarRouteRouteChildren {
-  SidebarSettingsIndexRoute: typeof SidebarSettingsIndexRoute
-  SidebarVehiclesIndexRoute: typeof SidebarVehiclesIndexRoute
-  SidebarVehicleBodyNoIndexRoute: typeof SidebarVehicleBodyNoIndexRoute
-}
-
-const SidebarRouteRouteChildren: SidebarRouteRouteChildren = {
-  SidebarSettingsIndexRoute: SidebarSettingsIndexRoute,
-  SidebarVehiclesIndexRoute: SidebarVehiclesIndexRoute,
-  SidebarVehicleBodyNoIndexRoute: SidebarVehicleBodyNoIndexRoute,
-}
-
-const SidebarRouteRouteWithChildren = SidebarRouteRoute._addFileChildren(
-  SidebarRouteRouteChildren,
-)
-
 const rootRouteChildren: RootRouteChildren = {
   PlainRouteRoute: PlainRouteRouteWithChildren,
-  SidebarRouteRoute: SidebarRouteRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

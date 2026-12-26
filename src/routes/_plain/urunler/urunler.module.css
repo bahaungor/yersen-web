@@ -1,0 +1,313 @@
+/* Shared by the list (index.tsx) and the product page ($id). Colors from global.css, except the
+   "contains" amber below: neutral on purpose (facts, not alarms), so no red anywhere */
+.page {
+  --has: light-dark(#8a4f00, #f2c27a);
+  --has-bg: light-dark(#fff1db, #3a2b12);
+  --ok-bg: light-dark(#e3f3ea, #15301f);
+  width: 100%;
+  max-width: calc(var(--page) + 2 * var(--gutter));
+  margin: 0 auto;
+  padding: 1.25rem var(--gutter) 3rem;
+}
+.muted {
+  color: var(--muted);
+  font-size: var(--step--1);
+}
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* list */
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.shop,
+.search {
+  padding: 0.6rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 1.5rem;
+  background: var(--surface);
+}
+.shop {
+  font-weight: 600;
+}
+.search {
+  flex: 1;
+  min-width: 12rem;
+}
+.mine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem;
+  margin-top: 0.75rem;
+  font-size: var(--step--1);
+}
+.mine span {
+  padding: 0.25rem 0.625rem;
+  border-radius: 1rem;
+  background: var(--surface);
+  font-weight: 500;
+}
+.mine a {
+  margin-left: 0.25rem;
+  font-weight: 500;
+}
+.hide {
+  max-width: 22rem;
+  margin-top: 0.75rem;
+  font-weight: 500;
+}
+.empty {
+  margin-top: 1.5rem;
+  color: var(--muted);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+  gap: 0.75rem;
+  margin-top: 1rem;
+  list-style: none;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  height: 100%;
+  padding: 0.5rem 0.5rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 1.125rem;
+  color: var(--text);
+  text-decoration: none;
+}
+.card:hover {
+  border-color: var(--brand);
+}
+.card img,
+.noImage {
+  width: 100%;
+  aspect-ratio: 1;
+  margin-bottom: 0.375rem;
+  object-fit: contain;
+  border-radius: 0.75rem;
+  background: #fff; /* product photos are on white: same in dark theme */
+}
+.name {
+  flex: 1; /* takes the spare height: price, shop and badge line up at the bottom of every card in a row */
+  font-size: var(--step--1);
+  font-weight: 500;
+  line-height: 1.3;
+}
+.price {
+  font-weight: 600;
+}
+.mark {
+  align-self: start;
+  margin-top: 0.375rem;
+  padding: 0.125rem 0.5rem;
+  border-radius: 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  white-space: nowrap; /* texts fit the narrowest card (10rem): keep them that short */
+}
+.ok {
+  background: var(--ok-bg);
+  color: var(--success);
+}
+.has {
+  background: var(--has-bg);
+  color: var(--has);
+}
+.unknown {
+  background: var(--surface);
+  color: var(--muted);
+}
+.pager {
+  display: flex;
+  margin-top: 1.5rem;
+}
+.pager a {
+  padding: 0.6rem 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 1.5rem;
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: none;
+}
+.pager a:hover {
+  border-color: var(--brand);
+}
+.pager [rel='next'] {
+  margin-left: auto; /* always on the right, even when there is no "Önceki" */
+}
+
+/* product page */
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  align-items: center;
+}
+.head h1 {
+  font-size: var(--step-2);
+}
+.photo {
+  width: min(14rem, 100%);
+  aspect-ratio: 1;
+  object-fit: contain;
+  border-radius: 1rem;
+  background: #fff;
+}
+.shops {
+  margin-top: 0.5rem;
+  list-style: none;
+}
+.shops li {
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+  max-width: 16rem;
+  padding: 0.25rem 0;
+}
+.box {
+  margin-top: 0.75rem;
+  padding: 1rem 1.25rem;
+  border-radius: 1.25rem;
+  background: var(--surface);
+}
+.box h2 {
+  margin-bottom: 0.5rem;
+  font-size: var(--step-1);
+}
+.okBox {
+  background: var(--ok-bg);
+  color: var(--success);
+}
+.okBox h2 {
+  margin: 0;
+}
+.hasBox {
+  background: var(--has-bg);
+}
+.hasBox h2 {
+  color: var(--has);
+}
+.adds {
+  list-style: none;
+}
+.adds li {
+  padding: 0.2rem 0;
+}
+.ing {
+  max-width: var(--measure);
+}
+.ing mark {
+  background: none;
+  color: inherit;
+  text-decoration: underline 2px var(--has);
+  text-underline-offset: 0.2em;
+}
+.src {
+  margin-top: 0.75rem;
+  color: var(--muted);
+  font-size: var(--step--1);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  align-items: start;
+  margin-top: 0.375rem;
+  font-weight: 500;
+}
+.link {
+  color: var(--brand);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.report {
+  display: grid;
+  gap: 0.5rem;
+  width: 100%;
+  max-width: 28rem;
+}
+.report label {
+  display: grid;
+  gap: 0.25rem;
+}
+.report textarea {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg);
+  font-weight: 400;
+}
+.report button {
+  justify-self: start;
+  padding: 0.5rem 1.25rem;
+  border-radius: var(--radius);
+  background: var(--brand);
+  color: var(--on-brand);
+}
+.error {
+  color: var(--danger);
+}
+.table {
+  border-collapse: collapse;
+}
+.table th,
+.table td {
+  padding: 0.35rem 1.5rem 0.35rem 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+.info {
+  display: grid;
+  gap: 0.75rem;
+}
+.info dt {
+  font-weight: 600;
+}
+.swap {
+  position: sticky;
+  bottom: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  padding: 0.625rem 0.75rem;
+  border-radius: 1.5rem;
+  background: var(--text);
+  color: var(--bg);
+  text-decoration: none;
+}
+.swap img {
+  width: 3rem;
+  height: 3rem;
+  object-fit: contain;
+  border-radius: 0.75rem;
+  background: #fff;
+}
+.swap small,
+.swap b {
+  display: block;
+}
+.swap small {
+  opacity: 0.75;
+  font-size: var(--step--1);
+}
+.go {
+  margin-left: auto;
+  padding: 0.5rem 1rem;
+  border-radius: 1rem;
+  background: var(--bg);
+  color: var(--text);
+  font-weight: 600;
+}

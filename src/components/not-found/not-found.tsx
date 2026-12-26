@@ -6,13 +6,13 @@ import styles from './not-found.module.css';
 export function NotFound() {
   return (
     <div className={styles.page}>
-      <PageTitle>Page not found</PageTitle>
+      <PageTitle>Sayfa bulunamadı</PageTitle>
       {/* Server answers 200 for every page URL, so tell search engines not to index this one */}
       <meta name='robots' content='noindex' />
       <p className={styles.code} aria-hidden='true'>404</p>
-      <h1 className={styles.title}>Page not found</h1>
-      <p className={styles.text}>The page you're looking for doesn't exist or has moved.</p>
-      <Link to='/' className={styles.home}>Back to home</Link>
+      <h1 className={styles.title}>Sayfa bulunamadı</h1>
+      <p className={styles.text}>Aradığınız sayfa yok ya da taşınmış.</p>
+      <Link to='/' className={styles.home}>Ana sayfaya dön</Link>
     </div>
   );
 }

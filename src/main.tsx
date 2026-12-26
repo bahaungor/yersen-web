@@ -10,6 +10,7 @@ import { queryClient } from './lib/query-client';
 import { router } from './router';
 
 // IMPORT MAIN CSS TO LAYOUT
+import '@fontsource-variable/jost';
 import './assets/styles/reset.css';
 import './assets/styles/global.css';
 

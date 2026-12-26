@@ -11,13 +11,13 @@ export function RootError({ error }: ErrorComponentProps) {
   
   return (
     <main role='alert' className={styles.page}>
-      <title>Something went wrong</title>
-      <h1 className={styles.title}>Something went wrong</h1>
-      <p className={styles.text}>Reload the page to try again. If it keeps happening, send us this reference:</p>
+      <title>Bir sorun oluştu</title>
+      <h1 className={styles.title}>Bir sorun oluştu</h1>
+      <p className={styles.text}>Sayfayı yenileyip tekrar deneyin. Sorun sürerse bize bu referansı gönderin:</p>
       <code className={styles.ref}>{sessionId}</code>
       {/* full reload on purpose: last-resort screen, clean restart is safer than retrying in place */}
       <button className={styles.reload} onClick={() => location.reload()}>
-        Reload
+        Yenile
       </button>
     </main>
   );
