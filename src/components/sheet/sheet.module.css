@@ -1,0 +1,50 @@
+.sheet {
+  width: calc(100% - 1rem);
+  max-width: 30rem;
+  margin: auto auto calc(0.5rem + var(--keyboard, 0px));
+  border: none;
+  border-radius: 2.25rem;
+  background: var(--surface);
+  color: var(--text);
+  transition: translate 0.25s ease-out;
+}
+.sheet::backdrop {
+  background: #00000066;
+}
+@starting-style {
+  .sheet[open] {
+    translate: 0 100%;
+  }
+}
+.body {
+  display: grid;
+  gap: 0.875rem;
+  padding: 1.25rem 1.5rem 2rem;
+}
+.body > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.body h2 {
+  font-size: var(--step-2);
+}
+.close {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: light-dark(#0000000f, #ffffff1f);
+}
+@media (min-width: 60rem) {
+  .sheet {
+    margin: auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sheet {
+    transition: none;
+  }
+}

@@ -1,313 +1,313 @@
-/* Shared by the list (index.tsx) and the product page ($id). Colors from global.css, except the
-   "contains" amber below: neutral on purpose (facts, not alarms), so no red anywhere */
-.page {
-  --has: light-dark(#8a4f00, #f2c27a);
-  --has-bg: light-dark(#fff1db, #3a2b12);
-  --ok-bg: light-dark(#e3f3ea, #15301f);
-  width: 100%;
-  max-width: calc(var(--page) + 2 * var(--gutter));
-  margin: 0 auto;
-  padding: 1.25rem var(--gutter) 3rem;
-}
-.muted {
-  color: var(--muted);
-  font-size: var(--step--1);
-}
-.hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-}
-
 /* list */
-.bar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-.shop,
-.search {
-  padding: 0.6rem 1rem;
-  border: 1px solid var(--line);
-  border-radius: 1.5rem;
-  background: var(--surface);
-}
 .shop {
-  font-weight: 600;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.5625rem;
+  min-width: 0;
 }
-.search {
+.shop h1 {
+  font-size: var(--step-3);
+}
+.shop svg {
+  flex: none;
+  margin-top: 0.3125rem;
+  stroke-width: 3;
+}
+.shop select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+}
+.shop:has(:focus-visible) {
+  outline: 2px solid var(--brand);
+  outline-offset: 3px;
+}
+.hide {
+  margin-top: 0.75rem;
+  font-weight: 500;
+}
+.items {
+  margin-top: 0.875rem;
+  border-radius: var(--radius);
+  background: var(--surface);
+  list-style: none;
+}
+.items li {
+  position: relative;
+}
+.items li + li::before {
+  content: '';
+  position: absolute;
+  inset: 0 1rem auto 7.125rem;
+  border-top: 1px solid var(--line);
+}
+.items a {
+  display: flex;
+  gap: 0.875rem;
+  min-height: 7rem;
+  padding: 0.875rem 1rem;
+  color: var(--text);
+  text-decoration: none;
+}
+.items img,
+.noImage {
+  flex: none;
+  width: 5.25rem;
+  height: 5.25rem;
+  padding: 0.25rem;
+  border-radius: 1rem;
+  background: #fff; /* product photos are on white: same in dark theme */
+  object-fit: contain;
+}
+.items div {
+  display: flex;
   flex: 1;
-  min-width: 12rem;
+  flex-direction: column;
+  min-width: 0;
 }
-.mine {
+.name {
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.28;
+}
+.items small {
+  color: var(--muted);
+}
+.foot {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.375rem;
-  margin-top: 0.75rem;
-  font-size: var(--step--1);
-}
-.mine span {
-  padding: 0.25rem 0.625rem;
-  border-radius: 1rem;
-  background: var(--surface);
-  font-weight: 500;
-}
-.mine a {
-  margin-left: 0.25rem;
-  font-weight: 500;
-}
-.hide {
-  max-width: 22rem;
-  margin-top: 0.75rem;
-  font-weight: 500;
-}
-.empty {
-  margin-top: 1.5rem;
-  color: var(--muted);
-}
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
-  gap: 0.75rem;
-  margin-top: 1rem;
-  list-style: none;
-}
-.card {
-  display: flex;
-  flex-direction: column;
-  gap: 0.125rem;
-  height: 100%;
-  padding: 0.5rem 0.5rem 0.75rem;
-  border: 1px solid var(--line);
-  border-radius: 1.125rem;
-  color: var(--text);
-  text-decoration: none;
-}
-.card:hover {
-  border-color: var(--brand);
-}
-.card img,
-.noImage {
-  width: 100%;
-  aspect-ratio: 1;
-  margin-bottom: 0.375rem;
-  object-fit: contain;
-  border-radius: 0.75rem;
-  background: #fff; /* product photos are on white: same in dark theme */
-}
-.name {
-  flex: 1; /* takes the spare height: price, shop and badge line up at the bottom of every card in a row */
-  font-size: var(--step--1);
-  font-weight: 500;
-  line-height: 1.3;
-}
-.price {
-  font-weight: 600;
+  justify-content: space-between;
+  gap: 0.25rem;
+  margin-top: auto;
+  padding-top: 0.5rem;
 }
 .mark {
-  align-self: start;
-  margin-top: 0.375rem;
-  padding: 0.125rem 0.5rem;
-  border-radius: 0.5rem;
+  padding: 0.3125rem 0.5rem;
+  border-radius: 1rem;
+  background: light-dark(#ececf0, #3a3a3c);
   font-size: 0.8125rem;
   font-weight: 600;
-  white-space: nowrap; /* texts fit the narrowest card (10rem): keep them that short */
+  line-height: 1.2;
+  white-space: nowrap;
 }
-.ok {
-  background: var(--ok-bg);
-  color: var(--success);
-}
-.has {
-  background: var(--has-bg);
-  color: var(--has);
-}
-.unknown {
-  background: var(--surface);
+.end {
+  margin: 1.25rem 0;
   color: var(--muted);
-}
-.pager {
-  display: flex;
-  margin-top: 1.5rem;
-}
-.pager a {
-  padding: 0.6rem 1.25rem;
-  border: 1px solid var(--line);
-  border-radius: 1.5rem;
-  background: var(--surface);
-  color: var(--text);
-  font-weight: 600;
-  text-decoration: none;
-}
-.pager a:hover {
-  border-color: var(--brand);
-}
-.pager [rel='next'] {
-  margin-left: auto; /* always on the right, even when there is no "Önceki" */
+  text-align: center;
 }
 
 /* product page */
-.head {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.25rem;
-  align-items: center;
+.photo {
+  width: 100%;
+  height: 12.25rem;
+  margin-top: 0.875rem;
+  padding: 0.625rem;
+  border-radius: 1.875rem;
+  background: #fff;
+  object-fit: contain;
 }
-.head h1 {
+.facts h1 {
+  margin-top: 1rem;
   font-size: var(--step-2);
 }
-.photo {
-  width: min(14rem, 100%);
-  aspect-ratio: 1;
-  object-fit: contain;
-  border-radius: 1rem;
-  background: #fff;
-}
-.shops {
-  margin-top: 0.5rem;
-  list-style: none;
-}
-.shops li {
-  display: flex;
-  gap: 1rem;
-  justify-content: space-between;
-  max-width: 16rem;
-  padding: 0.25rem 0;
+.facts h2 {
+  margin: 1.5rem 0 0.625rem 0.25rem;
+  font-size: var(--step-1);
 }
 .box {
   margin-top: 0.75rem;
   padding: 1rem 1.25rem;
-  border-radius: 1.25rem;
+  border-radius: var(--radius);
   background: var(--surface);
 }
 .box h2 {
-  margin-bottom: 0.5rem;
-  font-size: var(--step-1);
-}
-.okBox {
-  background: var(--ok-bg);
-  color: var(--success);
-}
-.okBox h2 {
   margin: 0;
 }
-.hasBox {
-  background: var(--has-bg);
-}
-.hasBox h2 {
-  color: var(--has);
-}
-.adds {
+.box li {
+  margin-top: 0.5rem;
+  font-weight: 600;
+  line-height: 1.3;
   list-style: none;
 }
-.adds li {
-  padding: 0.2rem 0;
+.box small {
+  display: block;
+  font-weight: 400;
 }
-.ing {
-  max-width: var(--measure);
-}
-.ing mark {
-  background: none;
-  color: inherit;
-  text-decoration: underline 2px var(--has);
-  text-underline-offset: 0.2em;
-}
-.src {
+.swap {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
   margin-top: 0.75rem;
+  padding: 0.75rem 1rem 0.75rem 0.75rem;
+  border-radius: var(--radius);
+  background: var(--ok);
+  color: var(--on-ok);
+  text-decoration: none;
+}
+.swap img {
+  width: 3.625rem;
+  height: 3.625rem;
+  padding: 0.1875rem;
+  border-radius: 1rem;
+  background: #fff;
+  object-fit: contain;
+}
+.swap span {
+  flex: 1;
+}
+.swap b,
+.swap small {
+  display: block;
+}
+.swap b {
+  color: var(--text);
+  font-weight: 600;
+  line-height: 1.25;
+}
+.rows {
+  padding: 0.125rem 1.125rem;
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.rows > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 0;
+}
+.rows > div + div {
+  border-top: 1px solid var(--line);
+}
+.rows dd {
+  font-weight: 600;
+  text-align: right;
+}
+.rows .sub dt {
+  padding-left: 1rem;
+  color: var(--muted);
+}
+.text > div {
+  display: block;
+}
+.text dt {
   color: var(--muted);
   font-size: var(--step--1);
 }
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 1.5rem;
-  align-items: start;
-  margin-top: 0.375rem;
-  font-weight: 500;
+.text dd {
+  font-weight: 400;
+  text-align: left;
 }
-.link {
+.ingredients {
+  margin: 0;
+  line-height: 1.6;
+}
+.ingredients small {
+  margin-top: 0.5rem;
+  color: var(--muted);
+}
+.reportButton {
+  display: block;
+  margin: 0.375rem auto 0;
+  padding: 0.625rem 1rem;
   color: var(--brand);
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
+  font-weight: 600;
 }
 .report {
   display: grid;
-  gap: 0.5rem;
-  width: 100%;
-  max-width: 28rem;
-}
-.report label {
-  display: grid;
-  gap: 0.25rem;
+  gap: 0.875rem;
 }
 .report textarea {
-  padding: 0.5rem 0.75rem;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
+  width: 100%;
+  margin-top: 0.375rem;
+  padding: 0.75rem 1rem;
+  border-radius: 1rem;
   background: var(--bg);
-  font-weight: 400;
-}
-.report button {
-  justify-self: start;
-  padding: 0.5rem 1.25rem;
-  border-radius: var(--radius);
-  background: var(--brand);
-  color: var(--on-brand);
 }
 .error {
   color: var(--danger);
 }
-.table {
-  border-collapse: collapse;
+
+/* after .mark and .box: both change their color with these */
+.has {
+  background: var(--has);
+  color: var(--on-has);
 }
-.table th,
-.table td {
-  padding: 0.35rem 1.5rem 0.35rem 0;
-  border-bottom: 1px solid var(--line);
-  text-align: left;
+.ok {
+  background: var(--ok);
+  color: var(--on-ok);
 }
-.info {
-  display: grid;
-  gap: 0.75rem;
-}
-.info dt {
-  font-weight: 600;
-}
-.swap {
-  position: sticky;
-  bottom: 0.75rem;
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  margin-top: 1rem;
-  padding: 0.625rem 0.75rem;
-  border-radius: 1.5rem;
-  background: var(--text);
-  color: var(--bg);
-  text-decoration: none;
-}
-.swap img {
-  width: 3rem;
-  height: 3rem;
-  object-fit: contain;
-  border-radius: 0.75rem;
-  background: #fff;
-}
-.swap small,
-.swap b {
-  display: block;
-}
-.swap small {
-  opacity: 0.75;
-  font-size: var(--step--1);
-}
-.go {
-  margin-left: auto;
-  padding: 0.5rem 1rem;
-  border-radius: 1rem;
-  background: var(--bg);
-  color: var(--text);
-  font-weight: 600;
+
+@media (min-width: 60rem) {
+  .list,
+  .product {
+    max-width: calc(var(--page) + 2 * var(--gutter));
+    padding-top: 2rem;
+  }
+  /* list: big cards, photo on top */
+  .list {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-content: start;
+    align-items: center;
+  }
+  .list > :not(header, .hide) {
+    grid-column: 1 / -1;
+  }
+  .hide {
+    gap: 1rem;
+    margin: 0;
+  }
+  .items {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.25rem;
+    margin-top: 1.5rem;
+    background: none;
+  }
+  .items li::before {
+    display: none;
+  }
+  .items a {
+    flex-direction: column;
+    gap: 1rem;
+    height: 100%;
+    padding: 1.25rem;
+    border-radius: var(--radius);
+    background: var(--surface);
+    transition: box-shadow 0.2s;
+  }
+  .items a:hover {
+    box-shadow: var(--glass-shadow);
+  }
+  .items img,
+  .noImage {
+    width: 100%;
+    height: 13rem;
+    padding: 0.5rem;
+  }
+  .foot {
+    padding-top: 1rem;
+  }
+  .foot b {
+    font-size: 1.25rem;
+  }
+  /* product page: the photo stays on the left while you read */
+  .columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+  .photo {
+    position: sticky;
+    top: 6rem;
+    height: 32rem;
+    padding: 3rem;
+  }
+  .facts h1 {
+    font-size: var(--step-3);
+  }
 }

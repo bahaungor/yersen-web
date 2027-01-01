@@ -3,15 +3,12 @@
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 0.75rem 1.5rem;
-  padding: 1.25rem var(--gutter);
-  border-top: 1px solid var(--line);
-  background: var(--surface);
+  padding: 1.25rem max(var(--gutter), (100% - var(--page)) / 2);
   color: var(--muted);
   font-size: var(--step--1);
 }
 .footer p {
   flex-basis: 100%; /* a line of its own */
-  margin: 0;
 }
 .footer nav {
   display: flex;

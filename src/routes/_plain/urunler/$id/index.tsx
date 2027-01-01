@@ -1,7 +1,8 @@
-import { useState } from 'react';
-import { createFileRoute, Link } from '@tanstack/react-router';
 import { useMutation, useSuspenseQuery } from '@tanstack/react-query';
+import { createFileRoute, Link } from '@tanstack/react-router';
+import Header, { Back } from '@/components/header/header';
 import { PageTitle } from '@/components/page-title/page-title';
+import { Sheet } from '@/components/sheet/sheet';
 import { userMessage } from '@/lib/http';
 import { usePreferences } from '@/lib/preferences';
 import {
@@ -15,7 +16,7 @@ import {
 import { price, productName } from '../-format';
 import styles from '../urunler.module.css';
 
-// URL /urunler/42 : step 4, one product: what it holds from your list, the label text, and where it came from
+// URL /urunler/42 : one product: what it holds from your list, the label text, and where it came from
 export const Route = createFileRoute('/_plain/urunler/$id/')({
   // Fetch Into Cache On Link Hover & Page Show, Unless Already Cached
   loader: ({ params, context: { queryClient } }) =>
@@ -26,21 +27,21 @@ export const Route = createFileRoute('/_plain/urunler/$id/')({
   component: ProductPage,
 });
 
-// Nutrition keys from the scraper → row names, in the order Turkish labels print them.
-// Unknown keys show as the shop wrote them, after these
-const NUTRIENTS: Record<string, string> = {
-  energyKcal: 'Enerji (kcal)',
-  energyKj: 'Enerji (kJ)',
-  fat: 'Yağ (g)',
-  saturatedFat: 'Doymuş yağ (g)',
-  transFat: 'Trans yağ (g)',
-  carbohydrate: 'Karbonhidrat (g)',
-  sugars: 'Şekerler (g)',
-  fiber: 'Lif (g)',
-  protein: 'Protein (g)',
-  salt: 'Tuz (g)',
-  sodium: 'Sodyum',
+// Nutrition keys from the scraper → [name, unit], in the order Turkish labels print them. kJ is left out: nobody reads
+// it. Unknown keys show as the shop wrote them, after these
+const NUTRIENTS: Record<string, [string, string]> = {
+  energyKcal: ['Enerji', 'kcal'],
+  fat: ['Yağ', 'g'],
+  saturatedFat: ['Doymuş yağ', 'g'],
+  transFat: ['Trans yağ', 'g'],
+  carbohydrate: ['Karbonhidrat', 'g'],
+  sugars: ['Şekerler', 'g'],
+  fiber: ['Lif', 'g'],
+  protein: ['Protein', 'g'],
+  salt: ['Tuz', 'g'],
+  sodium: ['Sodyum', ''],
 };
+const PART_OF = ['saturatedFat', 'transFat', 'sugars']; // part of the row above: set back a little
 
 // What a label version changed compared to the one before it
 const TRACKED = {
@@ -83,17 +84,23 @@ function Avoided({ p }: { p: ProductDetail }) {
     );
   if (!p.avoided)
     return (
-      <section className={`${styles.box} ${styles.okBox}`}>
-        <h2>✓ Kaçındığınız madde yok</h2>
+      <section className={`${styles.box} ${styles.ok}`}>
+        <h2>✓ Kaçındıkların yok</h2>
       </section>
     );
   return (
-    <section className={`${styles.box} ${styles.hasBox}`}>
+    <section className={`${styles.box} ${styles.has}`}>
       <h2>{p.avoided} içeriyor</h2>
-      <ul className={styles.adds}>
-        {p.found.map((name) => (
-          <li key={name}>{name}</li>
-        ))}
+      <ul>
+        {p.found.map((found) => {
+          const [, name, group] = found.match(/^(.+) \(([^()]+)\)$/) ?? [found, found]; // "Lesitinler (Emülgatör …)"
+          return (
+            <li key={found}>
+              {name}
+              {group && <small>{group}</small>}
+            </li>
+          );
+        })}
       </ul>
     </section>
   );
@@ -101,40 +108,40 @@ function Avoided({ p }: { p: ProductDetail }) {
 
 // "Hata bildir": a wrong "contains" must be fixed fast, so reaching us is one tap away
 function Report({ id }: { id: string }) {
-  const [open, setOpen] = useState(false);
   const send = useMutation({ mutationFn: reportProduct });
-  if (send.isSuccess) return <p role='status'>Teşekkürler, bildiriminiz bize ulaştı.</p>;
-  if (!open)
-    return (
-      <button type='button' className={styles.link} onClick={() => setOpen(true)}>
-        Hata bildir
-      </button>
-    );
   return (
-    <form
-      className={styles.report}
-      onSubmit={(e) => {
-        e.preventDefault(); // Stop browser's own page reload
-        send.mutate({ id, message: String(new FormData(e.currentTarget).get('message')) });
-      }}
-    >
-      <label>
-        Ne yanlış?
-        <textarea
-          name='message'
-          rows={3}
-          maxLength={1000}
-          required
-          placeholder='Örneğin: etikette E631 yazmıyor'
-        />
-      </label>
-      {send.error && (
-        <p role='alert' className={styles.error}>
-          {userMessage(send.error, 'Gönderilemedi. Tekrar deneyin.')}
-        </p>
+    <Sheet button='Hata bildir' className={styles.reportButton} title='Hata bildir'>
+      {send.isSuccess ? (
+        <p role='status'>Teşekkürler, bildirimin bize ulaştı.</p>
+      ) : (
+        <form
+          className={styles.report}
+          onSubmit={(e) => {
+            e.preventDefault(); // Stop browser's own page reload
+            send.mutate({ id, message: String(new FormData(e.currentTarget).get('message')) });
+          }}
+        >
+          <label>
+            Ne yanlış?
+            <textarea
+              name='message'
+              rows={3}
+              maxLength={1000}
+              required
+              placeholder='Etikette bu madde yazmıyor'
+            />
+          </label>
+          {send.error && (
+            <p role='alert' className={styles.error}>
+              {userMessage(send.error, 'Gönderilemedi. Tekrar dene.')}
+            </p>
+          )}
+          <button className='cta' disabled={send.isPending}>
+            {send.isPending ? 'Gönderiliyor…' : 'Gönder'}
+          </button>
+        </form>
       )}
-      <button disabled={send.isPending}>{send.isPending ? 'Gönderiliyor…' : 'Gönder'}</button>
-    </form>
+    </Sheet>
   );
 }
 
@@ -146,125 +153,108 @@ function ProductPage() {
   // the database returns keys in its own order (by length): sort them back into label order
   const order = Object.keys(NUTRIENTS);
   const rank = (key: string) => (order.includes(key) ? order.indexOf(key) : order.length);
-  const nutrients = Object.entries(p.nutrition ?? {}).sort(([a], [b]) => rank(a) - rank(b));
-  const hasRa = nutrients.some(([, n]) => n.ra !== undefined);
+  const nutrients = Object.entries(p.nutrition ?? {})
+    .filter(([key]) => key !== 'energyKj')
+    .sort(([a], [b]) => rank(a) - rank(b));
 
   return (
-    <article className={styles.page}>
+    <article className={`page ${styles.product}`}>
       <PageTitle>{p.name}</PageTitle>
-      <div className={styles.head}>
-        {p.imageUrl && <img src={p.imageUrl} alt={p.name} className={styles.photo} />}
-        <div>
+      <Header>
+        <Back />
+      </Header>
+      <div className={styles.columns}>
+        {p.imageUrl ? <img src={p.imageUrl} alt='' className={styles.photo} /> : <span />}
+        <div className={styles.facts}>
           <h1>{productName(p.name)}</h1>
-          {p.brand && <p className={styles.muted}>{p.brand}</p>}
-          <ul className={styles.shops}>
+          {avoid.length > 0 && <Avoided p={p} />}
+          {p.swap && (
+            <Link to='/urunler/$id' params={{ id: p.swap.id }} className={styles.swap}>
+              {p.swap.imageUrl && <img src={p.swap.imageUrl} alt='' />}
+              <span>
+                <small>Bunda kaçındıkların yok</small>
+                <b>{productName(p.swap.name)}</b>
+                <small>
+                  {SHOPS[p.swap.shop]}, {price(p.swap.price)}
+                </small>
+              </span>
+              <svg width='9' height='15' viewBox='0 0 9 15' className='icon' aria-hidden='true'>
+                <path d='M1.5 1.5l6 6-6 6' />
+              </svg>
+            </Link>
+          )}
+
+          <h2>Fiyatlar</h2>
+          <dl className={styles.rows}>
             {p.listings.map((l) => (
-              <li key={l.shop}>
-                {SHOPS[l.shop]}
-                <b>{price(l.price)}</b>
-              </li>
+              <div key={l.shop}>
+                <dt>{SHOPS[l.shop]}</dt>
+                <dd>{price(l.price)}</dd>
+              </div>
             ))}
-          </ul>
+          </dl>
+
+          <h2>Etikette yazan içindekiler</h2>
+          <p className={`${styles.box} ${styles.ingredients}`}>
+            {p.ingredients ? (
+              <Marked text={p.ingredients} spans={p.spans} />
+            ) : (
+              'İçindekiler listesi bulunamadı.'
+            )}
+            <small>Son kontrol: {date(p.lastSeenAt)}</small>
+          </p>
+          <Report key={id} id={id} />
+
+          {nutrients.length > 0 && (
+            <>
+              <h2>Besin değerleri, 100 g/ml</h2>
+              <dl className={styles.rows}>
+                {nutrients.map(([key, { per100 }]) => {
+                  const [name, unit] = NUTRIENTS[key] ?? [key, ''];
+                  return (
+                    <div key={key} className={PART_OF.includes(key) ? styles.sub : undefined}>
+                      <dt>{name}</dt>
+                      <dd>{per100 === null ? '—' : `${per100.toLocaleString('tr-TR')} ${unit}`}</dd>
+                    </div>
+                  );
+                })}
+              </dl>
+            </>
+          )}
+
+          {Object.keys(p.info).length > 0 && (
+            <>
+              <h2>Etiket bilgileri</h2>
+              <dl className={`${styles.rows} ${styles.text}`}>
+                {Object.entries(p.info).map(([label, value]) => (
+                  <div key={label}>
+                    <dt>{label}</dt>
+                    <dd>{value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </>
+          )}
+
+          {/* label changes only (not a more complete reading of the same label); none = nothing changed yet */}
+          {p.history.some((v) => v.changed) && (
+            <>
+              <h2>Etiket geçmişi</h2>
+              <dl className={styles.rows}>
+                {p.history.map(
+                  (v, i) =>
+                    (v.changed || i === p.history.length - 1) && (
+                      <div key={`${v.firstSeenAt}-${i}`}>
+                        <dt>{date(v.firstSeenAt)}</dt>
+                        <dd>{changes(v, p.history[i + 1])}</dd>
+                      </div>
+                    ),
+                )}
+              </dl>
+            </>
+          )}
         </div>
       </div>
-
-      {avoid.length > 0 && <Avoided p={p} />}
-
-      <section className={styles.box}>
-        <h2>Etikette yazan içindekiler</h2>
-        <p className={styles.ing}>
-          {p.ingredients ? (
-            <Marked text={p.ingredients} spans={p.spans} />
-          ) : (
-            'İçindekiler listesi bulunamadı.'
-          )}
-        </p>
-        <p className={styles.src}>Son kontrol: {date(p.lastSeenAt)}</p>
-        <div className={styles.actions}>
-          <Report id={p.id} />
-        </div>
-      </section>
-
-      {nutrients.length > 0 && (
-        <section className={styles.box}>
-          <h2>Besin değerleri</h2>
-          <table className={styles.table}>
-            <thead>
-              <tr>
-                <th>100 g/ml için</th>
-                <th>Miktar</th>
-                {hasRa && <th>Günlük&nbsp;%</th>}
-              </tr>
-            </thead>
-            <tbody>
-              {nutrients.map(([key, n]) => (
-                <tr key={key}>
-                  <td>
-                    {
-                      (NUTRIENTS[key] ?? key).replace(
-                        ' (',
-                        '\u00a0(',
-                      ) /* unit never alone on a line */
-                    }
-                  </td>
-                  <td>{n.per100?.toLocaleString('tr-TR') ?? '—'}</td>
-                  {hasRa && <td>{n.ra?.toLocaleString('tr-TR')}</td>}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </section>
-      )}
-
-      {Object.keys(p.info).length > 0 && (
-        <dl className={`${styles.box} ${styles.info}`}>
-          {Object.entries(p.info).map(([label, value]) => (
-            <div key={label}>
-              <dt>{label}</dt>
-              <dd>{value}</dd>
-            </div>
-          ))}
-        </dl>
-      )}
-
-      {/* label changes only (not a more complete reading of the same label); none = nothing changed yet */}
-      {p.history.some((v) => v.changed) && (
-        <section className={styles.box}>
-          <h2>Etiket geçmişi</h2>
-          <table className={styles.table}>
-            <thead>
-              <tr>
-                <th>Tarih</th>
-                <th>Değişen</th>
-              </tr>
-            </thead>
-            <tbody>
-              {p.history.map(
-                (v, i) =>
-                  (v.changed || i === p.history.length - 1) && (
-                    <tr key={`${v.firstSeenAt}-${i}`}>
-                      <td>{date(v.firstSeenAt)}</td>
-                      <td>{changes(v, p.history[i + 1])}</td>
-                    </tr>
-                  ),
-              )}
-            </tbody>
-          </table>
-        </section>
-      )}
-
-      {/* stays at the bottom of the screen while scrolling */}
-      {p.swap && (
-        <Link to='/urunler/$id' params={{ id: p.swap.id }} className={styles.swap}>
-          {p.swap.imageUrl && <img src={p.swap.imageUrl} alt='' />}
-          <span>
-            <small>Aynı markette, kaçındıklarınız olmadan</small>
-            <b>{productName(p.swap.name)}</b>
-            <small>{price(p.swap.price)}</small>
-          </span>
-          <span className={styles.go}>Gör</span>
-        </Link>
-      )}
     </article>
   );
 }

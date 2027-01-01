@@ -1,43 +1,117 @@
-.page {
-  flex: 1;
-  width: 100%;
-  max-width: calc(34rem + 2 * var(--gutter));
-  margin: 0 auto;
-  padding: 2.5rem var(--gutter) 3rem;
-}
-.page > h1 {
+.title {
   font-size: var(--step-3);
 }
-.lead {
-  margin: 0.5rem 0 1.25rem;
-  color: var(--muted);
+.title:not(header *) {
+  margin-top: 0.875rem;
 }
 .groups {
-  display: grid;
-  gap: 0.5rem;
-}
-.group {
-  padding: 0.875rem 1rem;
-  border-radius: 1rem;
+  margin: 1.25rem 0;
+  border-radius: var(--radius);
   background: var(--surface);
+  list-style: none;
 }
-.group b,
-.group small {
+.groups > li {
+  position: relative;
+}
+.groups > li + li::before {
+  content: '';
+  position: absolute;
+  inset: 0 1.125rem auto;
+  border-top: 1px solid var(--line);
+}
+.groups label {
+  min-height: 4.25rem;
+  padding: 0.75rem 1.125rem;
+}
+.groups label > span {
+  padding-right: 2.5rem; /* the "?" sits here: next to the label, so tapping it doesn't move the switch */
+}
+.groups b,
+.groups small {
   display: block;
 }
-.group small {
-  color: var(--muted);
-  font-size: var(--step--1);
-}
-.cta {
-  width: 100%;
-  margin-top: 1.25rem;
-  padding: 0.875rem;
-  border-radius: 1rem;
-  background: var(--brand);
-  color: var(--on-brand);
+.groups b {
   font-weight: 600;
+  line-height: 1.25;
 }
-.cta:hover {
-  filter: brightness(1.1);
+.groups label small {
+  margin-top: 0.1875rem;
+  color: var(--muted);
+}
+.groups label small span {
+  margin-left: 0.125rem;
+  padding: 0.0625rem 0.375rem;
+  border-radius: 0.5rem;
+  background: light-dark(#ececf0, #3a3a3c);
+  color: var(--text);
+  font-weight: 700;
+}
+/* the circle is 26px, the area you can tap is 44px */
+.info {
+  position: absolute;
+  top: 50%;
+  right: 5.5rem;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  translate: 0 -50%;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+.info::before {
+  content: '';
+  position: absolute;
+  inset: 0.5625rem;
+  border: 2px solid;
+  border-radius: 50%;
+}
+.fact {
+  padding: 0.875rem 1rem;
+  border-radius: 1.25rem;
+  background: var(--has);
+  color: var(--on-has);
+  font-weight: 600;
+  line-height: 1.35;
+}
+.links {
+  font-weight: 400;
+  white-space: nowrap;
+}
+.links a {
+  padding: 0.5rem 0.125rem; /* easier to tap */
+  color: inherit;
+}
+.note {
+  color: var(--muted);
+}
+
+/* computer: two columns */
+@media (min-width: 60rem) {
+  .avoid {
+    max-width: calc(60rem + 2 * var(--gutter));
+    padding-top: 2rem;
+  }
+  .groups {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin: 2rem 0;
+    background: none;
+  }
+  .groups > li {
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+  .groups > li::before {
+    display: none;
+  }
+  .groups label {
+    height: 100%;
+    padding: 1.25rem 1.5rem;
+  }
+  .info {
+    right: 6rem;
+  }
 }

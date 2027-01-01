@@ -9,10 +9,14 @@ export function NotFound() {
       <PageTitle>Sayfa bulunamadı</PageTitle>
       {/* Server answers 200 for every page URL, so tell search engines not to index this one */}
       <meta name='robots' content='noindex' />
-      <p className={styles.code} aria-hidden='true'>404</p>
+      <p className={styles.code} aria-hidden='true'>
+        404
+      </p>
       <h1 className={styles.title}>Sayfa bulunamadı</h1>
-      <p className={styles.text}>Aradığınız sayfa yok ya da taşınmış.</p>
-      <Link to='/' className={styles.home}>Ana sayfaya dön</Link>
+      <p className={styles.text}>Aradığın sayfa yok ya da taşınmış.</p>
+      <Link to='/' className={styles.home}>
+        Ana sayfaya dön
+      </Link>
     </div>
   );
 }

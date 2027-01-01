@@ -1,5 +1,5 @@
 import { api } from '@/lib/http';
-import { queryOptions } from '@tanstack/react-query';
+import { infiniteQueryOptions, queryOptions } from '@tanstack/react-query';
 
 // --- DEFINE & EXPORT TYPES ---
 // Shop id (from the API) → name shown on screen
@@ -53,8 +53,8 @@ export type ProductDetail = Product &
     history: LabelVersion[]; // newest first
   };
 
-// The list page's URL: /urunler?q=cips&market=migros&sayfa=2&gizle=1
-export type ProductFilters = { q?: string; market?: Shop; sayfa?: number; gizle?: boolean };
+// The list page's URL: /urunler?q=cips&market=migros&gizle=true
+export type ProductFilters = { q?: string; market?: Shop; gizle?: boolean };
 
 // -- DEFINE SERVER CALLS & ADD OPTIONAL CANCEL SIGNAL TO GET REQUESTS --
 // avoid = the groups the visitor avoids (lib/preferences.ts): theirs, so not in the shareable URL
@@ -63,14 +63,15 @@ const avoidParam = (avoid: string[]): Record<string, string> =>
 
 // GET /products → 50 per page; hasMore = there is a next page
 export const getProducts = (
-  { q, market, sayfa, gizle }: ProductFilters,
+  { q, market, gizle }: ProductFilters,
   avoid: string[],
+  page: number,
   signal?: AbortSignal,
 ) => {
   const params: Record<string, string> = {
     ...(q && { q }),
     ...(market && { shop: market }),
-    ...(sayfa && { page: String(sayfa) }),
+    page: String(page),
     ...(gizle && { hide: '1' }),
     ...avoidParam(avoid),
   };
@@ -91,10 +92,16 @@ export const reportProduct = ({ id, message }: { id: string; message: string }) 
   api<null>(`/products/${encodeURIComponent(id)}/report`, { method: 'POST', json: { message } });
 
 //-- DEFINE QUERIES FOR READS (CACHED/RETRIED/REFRESHED. USED BY LOADER) --
+// Pages load while scrolling, 10 at most (= 500 products, the API's limit too): after that, searching is faster.
+// Products change monthly: never re-fetch all loaded pages in the background
 export const productsQuery = (filters: ProductFilters, avoid: string[]) =>
-  queryOptions({
+  infiniteQueryOptions({
     queryKey: ['products', filters, avoid],
-    queryFn: ({ signal }) => getProducts(filters, avoid, signal),
+    queryFn: ({ pageParam, signal }) => getProducts(filters, avoid, pageParam, signal),
+    initialPageParam: 1,
+    getNextPageParam: (last, pages) =>
+      last.hasMore && pages.length < 10 ? pages.length + 1 : undefined,
+    staleTime: Infinity,
   });
 
 export const productQuery = (id: string, avoid: string[]) =>
