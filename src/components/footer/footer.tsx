@@ -1,6 +1,5 @@
+import { Link } from '@tanstack/react-router';
 import styles from './footer.module.css';
-
-export const CONTACT = 'crew@greenide.com';
 
 const YEAR = new Date().getFullYear(); // runs once, when the file first loads
 
@@ -15,7 +14,7 @@ export default function Footer() {
       <span>© {YEAR} Greenide</span>
       <nav aria-label='Alt bilgi'>
         <a href='https://greenide.com/#products'>Diğer ürünlerimiz</a>
-        <a href={`mailto:${CONTACT}`}>{CONTACT}</a>
+        <Link to='/iletisim'>İletişim</Link>
       </nav>
     </footer>
   );

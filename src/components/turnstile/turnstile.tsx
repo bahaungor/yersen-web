@@ -2,10 +2,11 @@
 // "cf-turnstile-response" field, so the token is sent along with the other fields.
 // The server must check the token (src/utils/turnstile.js) or this protects nothing.
 import { useEffect, useRef, useState } from 'react';
+import { CONTACT } from '@/services/contact';
 import styles from './turnstile.module.css';
 
 type TurnstileApi = {
-  render: (el: HTMLElement, options: { sitekey: string; theme: string }) => string;
+  render: (el: HTMLElement, options: Record<string, string>) => string;
   remove: (id: string) => void;
 };
 
@@ -41,7 +42,12 @@ export function Turnstile() {
       .then((turnstile) => {
         if (gone || !box.current) return;
         const theme = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
-        id = turnstile.render(box.current, { sitekey: SITE_KEY, theme });
+        id = turnstile.render(box.current, {
+          sitekey: SITE_KEY,
+          theme,
+          language: 'tr',
+          appearance: 'interaction-only', // shown only when Cloudflare isn't sure it's a person
+        });
       })
       .catch(() => {
         script = undefined; // try again next time
@@ -56,7 +62,7 @@ export function Turnstile() {
   if (failed)
     return (
       <p role='alert' className={styles.error}>
-        The form couldn't load. Please email hello@greenide.com instead.
+        Güvenlik kontrolü yüklenemedi. Bize {CONTACT} adresinden yazabilirsin.
       </p>
     );
   return <div ref={box} />;

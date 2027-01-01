@@ -1,0 +1,20 @@
+.shell,
+.content,
+.main {
+  display: flex;
+  flex-direction: column;
+}
+.shell {
+  min-height: 100dvh;
+}
+.content,
+.main {
+  flex: 1;
+  min-width: 0;
+}
+/* computer: the top bar (tab-bar.module.css) has the logo and the dark/light button, so the pages' own aren't needed */
+@media (min-width: 60rem) {
+  .content:has(+ *) header > :is(a, button:last-child) {
+    display: none;
+  }
+}

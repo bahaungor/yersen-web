@@ -1,0 +1,13 @@
+.title {
+  margin-top: 0.875rem;
+  font-size: var(--step-3);
+}
+.card {
+  margin-top: 1.25rem;
+  padding: 1.25rem;
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.note {
+  color: var(--muted);
+}

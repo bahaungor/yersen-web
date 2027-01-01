@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as PlainRouteRouteImport } from './routes/_plain/route'
 import { Route as PlainIndexRouteImport } from './routes/_plain/index'
+import { Route as PlainIletisimIndexRouteImport } from './routes/_plain/iletisim/index'
 import { Route as PlainKacinIndexRouteImport } from './routes/_plain/kacin/index'
 import { Route as PlainUrunlerIndexRouteImport } from './routes/_plain/urunler/index'
 import { Route as PlainUrunlerIdIndexRouteImport } from './routes/_plain/urunler/$id/index'
@@ -22,6 +23,11 @@ const PlainRouteRoute = PlainRouteRouteImport.update({
 const PlainIndexRoute = PlainIndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => PlainRouteRoute,
+} as any)
+const PlainIletisimIndexRoute = PlainIletisimIndexRouteImport.update({
+  id: '/iletisim/',
+  path: '/iletisim/',
   getParentRoute: () => PlainRouteRoute,
 } as any)
 const PlainKacinIndexRoute = PlainKacinIndexRouteImport.update({
@@ -42,12 +48,14 @@ const PlainUrunlerIdIndexRoute = PlainUrunlerIdIndexRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof PlainIndexRoute
+  '/iletisim/': typeof PlainIletisimIndexRoute
   '/kacin/': typeof PlainKacinIndexRoute
   '/urunler/': typeof PlainUrunlerIndexRoute
   '/urunler/$id/': typeof PlainUrunlerIdIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof PlainIndexRoute
+  '/iletisim': typeof PlainIletisimIndexRoute
   '/kacin': typeof PlainKacinIndexRoute
   '/urunler': typeof PlainUrunlerIndexRoute
   '/urunler/$id': typeof PlainUrunlerIdIndexRoute
@@ -56,19 +64,21 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_plain': typeof PlainRouteRouteWithChildren
   '/_plain/': typeof PlainIndexRoute
+  '/_plain/iletisim/': typeof PlainIletisimIndexRoute
   '/_plain/kacin/': typeof PlainKacinIndexRoute
   '/_plain/urunler/': typeof PlainUrunlerIndexRoute
   '/_plain/urunler/$id/': typeof PlainUrunlerIdIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/kacin/' | '/urunler/' | '/urunler/$id/'
+  fullPaths: '/' | '/iletisim/' | '/kacin/' | '/urunler/' | '/urunler/$id/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/kacin' | '/urunler' | '/urunler/$id'
+  to: '/' | '/iletisim' | '/kacin' | '/urunler' | '/urunler/$id'
   id:
     | '__root__'
     | '/_plain'
     | '/_plain/'
+    | '/_plain/iletisim/'
     | '/_plain/kacin/'
     | '/_plain/urunler/'
     | '/_plain/urunler/$id/'
@@ -92,6 +102,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof PlainIndexRouteImport
+      parentRoute: typeof PlainRouteRoute
+    }
+    '/_plain/iletisim/': {
+      id: '/_plain/iletisim/'
+      path: '/iletisim'
+      fullPath: '/iletisim/'
+      preLoaderRoute: typeof PlainIletisimIndexRouteImport
       parentRoute: typeof PlainRouteRoute
     }
     '/_plain/kacin/': {
@@ -120,6 +137,7 @@ declare module '@tanstack/react-router' {
 
 interface PlainRouteRouteChildren {
   PlainIndexRoute: typeof PlainIndexRoute
+  PlainIletisimIndexRoute: typeof PlainIletisimIndexRoute
   PlainKacinIndexRoute: typeof PlainKacinIndexRoute
   PlainUrunlerIndexRoute: typeof PlainUrunlerIndexRoute
   PlainUrunlerIdIndexRoute: typeof PlainUrunlerIdIndexRoute
@@ -127,6 +145,7 @@ interface PlainRouteRouteChildren {
 
 const PlainRouteRouteChildren: PlainRouteRouteChildren = {
   PlainIndexRoute: PlainIndexRoute,
+  PlainIletisimIndexRoute: PlainIletisimIndexRoute,
   PlainKacinIndexRoute: PlainKacinIndexRoute,
   PlainUrunlerIndexRoute: PlainUrunlerIndexRoute,
   PlainUrunlerIdIndexRoute: PlainUrunlerIdIndexRoute,

@@ -11,12 +11,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   errorComponent: RootError, // Last stop for errors no page handled
 });
 
-// Not-found page shows outside every layout, so it brings its own header and footer (no sidebar)
+// Not-found page shows outside every layout, so it brings its own header and footer (no menu)
 function RootNotFound() {
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
-      <Header />
-      <main style={{ flex: 1 }}>
+    <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100dvh' }}>
+      <main className='page'>
+        <Header />
         <NotFound />
       </main>
       <Footer />
